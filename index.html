@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hane.js</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Hane.js</h1>
+<p>重いページを、書き足し少しで軽くするためのJavaScriptです。画面の外にある部分の描画を後回しにします。</p>
+<h2>使い方</h2>
+<pre><code>&lt;script src="https://cdn.kosasorena.workers.dev/hane.js" defer&gt;&lt;/script&gt;
+
+&lt;div data-light&gt;
+  &lt;article&gt;…&lt;/article&gt;
+  &lt;article&gt;…&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+<p><code>data-light</code> を付けた要素の、直下の子が対象です。</p>
+<h2>例</h2>
+<p><a href="examples/before.html">Hane.jsなし</a></p>
+<p><a href="examples/after.html">Hane.jsあり</a></p>
+</body>
+</html>
