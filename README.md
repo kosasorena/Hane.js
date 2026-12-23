@@ -3,7 +3,7 @@
 画面外の描画を後回しにして、ページを軽くする小さなJavaScriptです。
 
 ```html
-<script src="https://cdn.kosasorena.workers.dev/hane.js" defer></script>
+<script src="https://cdn.kosasorena.workers.dev/hane.js"></script>
 <div data-light>...</div>
 ```
 
