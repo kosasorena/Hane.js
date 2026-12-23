@@ -9,14 +9,22 @@
 <body>
 <p><a href="../index.html">ホームへ戻る</a></p>
 <h2>Hane.jsなし</h2>
+<p id="result">計測中…</p>
 <div id="list"></div>
 <script>
-for (let i = 1; i <= 3000; i++) {
-  const d = document.createElement('div');
-  d.className = 'card';
-  d.textContent = '項目 ' + i + '：比較用のダミーテキストです。';
-  document.getElementById('list').appendChild(d);
-}
+addEventListener('DOMContentLoaded', () => {
+  const start = performance.now();
+  const row = '<p>' + '<span style="box-shadow:0 2px 12px #0006;border-radius:8px;padding:2px 4px">比較用</span> '.repeat(12) + '</p>';
+  let html = '';
+  for (let i = 1; i <= 3000; i++) html += '<div class="card"><b>項目 ' + i + '</b>' + row + '</div>';
+  document.getElementById('list').innerHTML = html;
+  requestAnimationFrame(() => setTimeout(() => {
+    const card = document.querySelector('.card');
+    const active = getComputedStyle(card).contentVisibility === 'auto';
+    document.getElementById('result').textContent =
+      '表示まで約' + Math.round(performance.now() - start) + 'ms（Hane.js：' + (active ? '有効' : '無効') + '）';
+  }));
+});
 </script>
 </body>
 </html>
