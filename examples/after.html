@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hane.jsあり</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.kosasorena.workers.dev/hane.js" defer></script>
+</head>
+<body>
+<p><a href="../index.html">ホームへ戻る</a></p>
+<h2>Hane.jsあり</h2>
+<div id="list" data-light></div>
+<script>
+for (let i = 1; i <= 3000; i++) {
+  const d = document.createElement('div');
+  d.className = 'card';
+  d.textContent = '項目 ' + i + '：比較用のダミーテキストです。';
+  document.getElementById('list').appendChild(d);
+}
+</script>
+</body>
+</html>
