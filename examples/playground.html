@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機能を試す</title>
+<script src="https://cdn.kosasorena.workers.dev/hane.js"></script>
+<link rel="stylesheet" href="../style.css">
+<style>
+.msg{display:flex;gap:.75rem;padding:.6rem 0}.icon{flex:none;width:40px;height:40px;border-radius:50%}
+.bubble{min-width:0}.react{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:0 .5rem;margin-right:.3rem;box-shadow:0 2px 8px #0005}
+button{font:inherit;padding:.5rem 1rem;margin:0 .5rem .5rem 0}
+</style>
+</head>
+<body>
+<p><a href="../index.html">ホームへ戻る</a></p>
+<h2>機能を試す</h2>
+<h3>連打制限</h3>
+<button id="tap">連打する</button>
+<p>押した回数：<b id="raw">0</b> ／ 実行された回数：<b id="run">0</b></p>
+<p><button id="auto">1秒間に200回押す</button></p>
+<h3>FPS</h3>
+<p>現在：<b id="fps">-</b> fps</p>
+<h3>飾りの間引き</h3>
+<p>小さい飾り <span data-hane-deco>✨</span> は消えて、ボタンは残ります。</p>
+<script>
+if (!window.hane) document.body.insertAdjacentHTML('afterbegin', '<p>hane.js を読み込めませんでした。</p>');
+else {
+  const $ = id => document.getElementById(id);
+  let raw = 0, run = 0;
+  const work = hane.limit(() => $('run').textContent = ++run);
+  const hit = () => { $('raw').textContent = ++raw; work(); };
+  $('tap').onclick = hit;
+  $('auto').onclick = () => {
+    const t = setInterval(hit, 5);
+    setTimeout(() => clearInterval(t), 1000);
+  };
+  let frames = 0, from = performance.now();
+  const loop = now => {
+    frames++;
+    if (now - from >= 1000) { $('fps').textContent = Math.round(frames * 1000 / (now - from)); frames = 0; from = now; }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
